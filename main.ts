@@ -36,6 +36,17 @@ if (/https?:\/\/|0x[0-9a-fA-F]{8,}/.test(LINE)) {
   throw new Error("entry line must not contain links or wallet addresses");
 }
 
+// The confession is built as three beats — culprit, culprit again,
+// worst moment plus grudge — so guard the shape, not just the size:
+// exactly three sentences, and the microwave named in the first two.
+const sentences = LINE.split(". ").length;
+if (sentences !== 3) {
+  throw new Error(`entry line must be three sentences, got ${sentences}`);
+}
+if (!LINE.startsWith("It's the microwave. It's always been the microwave.")) {
+  throw new Error("entry line must open by naming the microwave twice");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
